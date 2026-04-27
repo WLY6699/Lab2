@@ -1,62 +1,51 @@
 def display_main_menu():
-    print("display_main_menu")
-
-def get_user_input():
-    print("get_user_input")
-
-def calc_average(temp_list):
-    print("calc_average")
-
-def find_min_max(temp_list):
-    print("find_min_max")
-
-def sort_temperature(temp_list):
-    print("sort_temperature")
-
-def calc_median_temperature(temp_list):
-    print("calc_median_temperature")
-
-def display_main_menu():
     print("Enter some numbers separated by commas (e.g. 5, 67, 32)")
 
 def get_user_input():
-    # 1. Read input from the user
     user_string = input()
-    
-    # 2. Split the string by commas into a list of strings
     string_list = user_string.split(",")
-    
-    # 3. Convert the list of strings to a list of floats
-    # We use float(x) for each item 'x' in our string_list
     float_list = [float(x) for x in string_list]
-    
-    # 4. Return the resulting list
     return float_list
 
 def calc_average(temp_list):
-    # Calculate average: sum of all items divided by the number of items
     average = sum(temp_list) / len(temp_list)
     return average
 
 def find_min_max(temp_list):
-    # Find min and max
     minimum = min(temp_list)
     maximum = max(temp_list)
-    # Return as a list of two values
     return [minimum, maximum]
+
+# --- NEW FUNCTION ADDED HERE ---
+def calc_median_temperature(temp_list):
+    sorted_temps = sorted(temp_list)
+    n = len(sorted_temps)
+    
+    if n % 2 != 0:
+        median = sorted_temps[n // 2]
+    else:
+        mid1 = sorted_temps[n // 2 - 1]
+        mid2 = sorted_temps[n // 2]
+        median = (mid1 + mid2) / 2
+        
+    return median
 
 def main():
     print("ET0735 (DevOps for AIoT) - Lab 2 - Introduction to Python")
     display_main_menu()
     num_list = get_user_input()
     
-    # Now, use the other functions you created!
+    # Calculate all metrics
     avg = calc_average(num_list)
     min_max = find_min_max(num_list)
     
+    # --- CALL NEW FUNCTION HERE ---
+    median = calc_median_temperature(num_list)
+    
+    # Print results
     print("Average:", avg)
     print("Min/Max:", min_max)
+    print("Median:", median)
 
-# This is the "on switch" mentioned in your screenshot
 if __name__ == "__main__":
     main()
